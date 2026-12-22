@@ -45,6 +45,9 @@ permissions:
 
 jobs:
   upload:
+    # v0.1.0 is the first release: it must be sent to Nexus Mods by hand, so the
+    # job is skipped for that tag (release event or workflow_dispatch input).
+    if: (inputs.tag || github.event.release.tag_name) != 'v0.1.0'
     runs-on: ubuntu-latest
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
