@@ -40,7 +40,7 @@ on:
       tools_ref:
         description: "Ref of orax-modding/publish carrying publish-hexium-thunderstore.py (keep equal to the calling ref)"
         type: string
-        default: "v0.1"
+        default: "master"
     secrets:
       # Declared explicitly on purpose: 'secrets: inherit' only propagates
       # between workflows of the same organization, while every consumer runs

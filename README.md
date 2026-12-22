@@ -17,7 +17,7 @@ This repo is the **single source of truth** for three publishing pipelines:
 | `.github/workflows/upload-nexusmods.yml`             | local caller (this repo)                                                 |
 
 In another project you copy **only the small caller file** (~10 lines): the logic, the script and
-its fixes are fetched from here at the version you pin. The templates are in
+its fixes are fetched from here at the ref you choose. The templates are in
 [§1](#1-publishing-to-hexium-from-another-repo) (Hexium),
 [§2](#2-publishing-to-nexus-mods-from-another-repo) (Nexus Mods) and
 [§3](#3-publishing-to-thunderstore-from-another-repo) (Thunderstore).
@@ -49,7 +49,7 @@ permissions:
 
 jobs:
     upload:
-        uses: orax-modding/publish/.github/workflows/reusable-hexium-upload.yml@v0.1
+        uses: orax-modding/publish/.github/workflows/reusable-hexium-upload.yml@master
         with:
             tag:
                 ${{ github.event_name == 'workflow_dispatch' && inputs.tag ||
@@ -105,7 +105,7 @@ permissions:
 
 jobs:
     upload:
-        uses: orax-modding/publish/.github/workflows/reusable-nexusmods-upload.yml@v0.1
+        uses: orax-modding/publish/.github/workflows/reusable-nexusmods-upload.yml@master
         with:
             # workflow_dispatch input when run manually, release tag otherwise.
             tag:
@@ -157,7 +157,7 @@ permissions:
 
 jobs:
     upload:
-        uses: orax-modding/publish/.github/workflows/reusable-thunderstore-upload.yml@v0.1
+        uses: orax-modding/publish/.github/workflows/reusable-thunderstore-upload.yml@master
         with:
             # workflow_dispatch input when run manually, release tag otherwise.
             tag:
@@ -259,5 +259,5 @@ the upload fails with "no API token found".
 - `workflow_call` never triggers anything by itself: the caller carries the events (`release`,
   `workflow_dispatch`).
 - The script is fetched with `actions/checkout` from `orax-modding/publish` with
-  `ref: ${{ inputs.tools_ref }}` (default `v0.1`): each caller can pin a different version during a
+  `ref: ${{ inputs.tools_ref }}` (default `master`): each caller can pin a different ref during a
   gradual migration.
